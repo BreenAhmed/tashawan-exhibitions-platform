@@ -1,0 +1,42 @@
+# Hostinger-specific rules to disable "checking your browser" message
+RewriteEngine On
+
+# Disable Hostinger security checks
+<IfModule mod_headers.c>
+    # Remove security headers that might trigger checks
+    Header unset X-Frame-Options
+    Header unset X-Content-Type-Options
+    Header unset X-XSS-Protection
+    Header unset Referrer-Policy
+    Header unset Content-Security-Policy
+    Header unset Strict-Transport-Security
+    Header unset X-Permitted-Cross-Domain-Policies
+</IfModule>
+
+# Disable mod_security (Hostinger uses this)
+<IfModule mod_security.c>
+    SecRuleEngine Off
+    SecRequestBodyAccess Off
+    SecResponseBodyAccess Off
+</IfModule>
+
+# Bypass Hostinger bot detection
+RewriteCond %{HTTP_USER_AGENT} .*
+RewriteRule .* - [E=HTTP_USER_AGENT:%{HTTP_USER_AGENT}]
+
+# Disable Hostinger rate limiting
+<IfModule mod_evasive.c>
+    DOSHashTableSize 0
+    DOSPageCount 0
+    DOSSiteCount 0
+    DOSPageInterval 0
+    DOSSiteInterval 0
+    DOSBlockingPeriod 0
+</IfModule>
+
+# Allow all requests without security checks
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_METHOD} ^(GET|POST|HEAD|PUT|DELETE|OPTIONS)$
+    RewriteRule .* - [L]
+</IfModule>

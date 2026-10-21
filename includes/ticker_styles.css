@@ -1,0 +1,139 @@
+/* Sponsors Ticker Styles */
+.top-left-content {
+    flex: 1;
+    overflow: hidden;
+    margin-right: 20px;
+}
+
+/* Override Bootstrap color classes for ticker content - Global */
+.top-social-bar .text-info,
+.top-social-bar .text-danger,
+.top-social-bar .text-success,
+.top-social-bar .text-warning,
+.top-social-bar .text-primary,
+.top-social-bar .text-secondary,
+.top-social-bar .text-muted,
+.top-social-bar .text-dark,
+.top-social-bar .text-light {
+    color: white !important;
+}
+
+.top-left-content .text-info,
+.top-left-content .text-danger,
+.top-left-content .text-success,
+.top-left-content .text-warning,
+.top-left-content .text-primary,
+.top-left-content .text-secondary {
+    color: white !important;
+}
+
+.sponsors-ticker {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    height: 24px;
+}
+
+.ticker-content {
+    display: flex;
+    align-items: center;
+    animation: scroll-left 30s linear infinite;
+    white-space: nowrap;
+}
+
+.sponsor-item, .info-item {
+    color: white;
+    font-weight: 500;
+    margin: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.sponsor-item small, .info-item small {
+    color: white !important;
+}
+
+/* Global ticker content styling */
+.top-social-bar .sponsor-item,
+.top-social-bar .info-item,
+.top-social-bar .sponsor-item small,
+.top-social-bar .info-item small,
+.top-social-bar .separator {
+    color: white !important;
+}
+
+.top-social-bar .sponsor-item:hover,
+.top-social-bar .info-item:hover {
+    color: #ffd700 !important;
+}
+
+.sponsor-item:hover, .info-item:hover {
+    color: #ffd700;
+    transform: scale(1.05);
+}
+
+.separator {
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 8px;
+    font-weight: bold;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Alternate direction for RTL (Arabic/Kurdish) views */
+@keyframes scroll-right {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Pause animation on hover */
+.sponsors-ticker:hover .ticker-content {
+    animation-play-state: paused;
+}
+
+/* Mobile responsive additions for ticker */
+@media (max-width: 768px) {
+    .top-left-content {
+        margin-right: 15px;
+    }
+    
+    .ticker-content {
+        animation-duration: 20s; /* Faster on mobile */
+    }
+    
+    .sponsor-item, .info-item {
+        margin: 0 6px;
+    }
+    
+    .sponsor-item small, .info-item small {
+        font-size: 0.75rem;
+    }
+}
+
+/* In RTL languages (Arabic/Kurdish), move ticker left-to-right */
+[dir="rtl"] .sponsors-ticker .ticker-content {
+    animation: scroll-right 30s linear infinite !important;
+}
+
+
+
+
+
+
+
+
+
+
+

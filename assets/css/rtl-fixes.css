@@ -1,0 +1,139 @@
+/* RTL Language Fixes for Arabic and Kurdish Text Rendering */
+/* This file contains comprehensive fixes for title display issues in RTL languages */
+
+/* General RTL Title Fixes */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+    line-height: 1.4 !important;
+    padding-bottom: 0.2em !important;
+    margin-bottom: 0.5em !important;
+    font-family: 'Speda', 'Rabar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    hyphens: auto !important;
+}
+
+/* Specific fixes for different title types */
+[dir="rtl"] .page-header h1 {
+    line-height: 1.3 !important;
+    padding-bottom: 0.3em !important;
+    margin-bottom: 0.8em !important;
+}
+
+[dir="rtl"] .section-title {
+    line-height: 1.3 !important;
+    padding-bottom: 0.2em !important;
+    margin-bottom: 0.6em !important;
+}
+
+[dir="rtl"] .card-title {
+    line-height: 1.4 !important;
+    padding-bottom: 0.1em !important;
+    margin-bottom: 0.4em !important;
+}
+
+[dir="rtl"] .hero-title {
+    line-height: 1.3 !important;
+    padding-bottom: 0.3em !important;
+    margin-bottom: 0.8em !important;
+}
+
+[dir="rtl"] .hero-subtitle {
+    line-height: 1.4 !important;
+    padding-bottom: 0.2em !important;
+    margin-bottom: 0.6em !important;
+}
+
+/* Navbar and footer titles */
+[dir="rtl"] .navbar-brand,
+[dir="rtl"] .footer-title,
+[dir="rtl"] .footer-subtitle {
+    line-height: 1.4 !important;
+    padding-bottom: 0.2em !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    text-overflow: unset !important;
+}
+
+/* Modal and overlay titles */
+[dir="rtl"] .modal-title,
+[dir="rtl"] .mobile-overlay-content h3 {
+    line-height: 1.4 !important;
+    padding-bottom: 0.2em !important;
+}
+
+/* Blog and content titles */
+[dir="rtl"] .blog-title,
+[dir="rtl"] .content-title,
+[dir="rtl"] .exhibition-title {
+    line-height: 1.4 !important;
+    padding-bottom: 0.2em !important;
+    margin-bottom: 0.5em !important;
+}
+
+/* Media titles */
+[dir="rtl"] .media-title,
+[dir="rtl"] .video-title,
+[dir="rtl"] .photo-title {
+    line-height: 1.4 !important;
+    padding-bottom: 0.2em !important;
+    margin-bottom: 0.4em !important;
+}
+
+/* Responsive RTL adjustments will be rebuilt from scratch for Kurdish and Arabic only */
+
+/* Additional fixes for specific elements that might be cut off */
+[dir="rtl"] .journey-title,
+[dir="rtl"] .company-title,
+[dir="rtl"] .expo-title {
+    line-height: 1.4 !important;
+    padding-bottom: 0.2em !important;
+    margin-bottom: 0.5em !important;
+}
+
+/* Fix for any container that might be cutting off text */
+[dir="rtl"] .card,
+[dir="rtl"] .blog-card,
+[dir="rtl"] .exhibition-card {
+    overflow: visible !important;
+}
+
+[dir="rtl"] .card-body,
+[dir="rtl"] .blog-content,
+[dir="rtl"] .exhibition-content {
+    overflow: visible !important;
+    font-family: 'Speda', 'Rabar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Apply Speda to general RTL text blocks */
+[dir="rtl"] p,
+[dir="rtl"] a,
+[dir="rtl"] li,
+[dir="rtl"] span,
+[dir="rtl"] label,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select,
+[dir="rtl"] button,
+[dir="rtl"] .btn,
+[dir="rtl"] .footer,
+[dir="rtl"] .footer a,
+[dir="rtl"] .footer p,
+[dir="rtl"] .contact-info,
+[dir="rtl"] .newsletter-section {
+    font-family: 'Speda', 'Rabar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Mobile RTL overflow fixes will be rebuilt from scratch for Kurdish and Arabic only */
+
+/* Samsung S20 Ultra specific fixes will be rebuilt from scratch for Kurdish and Arabic only */
+

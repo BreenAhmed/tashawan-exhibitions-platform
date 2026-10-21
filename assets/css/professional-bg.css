@@ -1,0 +1,80 @@
+/* Professional Animated Background - Shared across all pages */
+.professional-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.08;
+}
+
+.professional-bg::before,
+.professional-bg::after,
+.professional-bg .bg-element-3 {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 212, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    animation: gentleFloat 12s ease-in-out infinite;
+}
+
+.professional-bg::before {
+    width: 200px;
+    height: 200px;
+    top: 15%;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.professional-bg::after {
+    width: 150px;
+    height: 150px;
+    top: 70%;
+    right: 12%;
+    animation-delay: 4s;
+}
+
+.professional-bg .bg-element-3 {
+    width: 180px;
+    height: 180px;
+    top: 40%;
+    left: 75%;
+    animation-delay: 8s;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { 
+        transform: translateY(0px) scale(1);
+        opacity: 0.08;
+    }
+    50% { 
+        transform: translateY(-15px) scale(1.05);
+        opacity: 0.12;
+    }
+}
+
+/* Enhanced body background for all pages */
+body {
+    background: linear-gradient(135deg, #08194D 0%, #1a4b8c 50%, #2d5aa0 100%);
+    overflow-x: hidden;
+}
+
+/* Mobile RTL fixes will be rebuilt from scratch for Kurdish and Arabic only */
+
+/* Samsung S20 Ultra fixes will be rebuilt from scratch for Kurdish and Arabic only */
+
+/* Professional gradient variables */
+:root {
+    --primary-color: #08194D;
+    --secondary-color: #ffffff;
+    --accent-color: #00d4ff;
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --card-radius: 20px;
+    --card-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    --font-primary: 'Rabar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
