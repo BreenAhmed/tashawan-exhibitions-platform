@@ -85,5 +85,5 @@ Credentials are never committed — they live in `includes/secrets.php` (or envi
 ---
 
 <div align="center">
-Built by <a href="https://github.com/BreenAhmed">Breen</a> · <a href="https://www.brezzo.co">Brezzo</a>
+Built by <a href="https://github.com/BreenAhmed">Breen</a>
 </div>
