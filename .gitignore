@@ -1,0 +1,22 @@
+# --- Secrets (never commit) ---
+secrets.php
+.env
+.env.*
+!.env.example
+
+# --- Database dumps, backups, archives ---
+*.sql
+!database/schema.sql
+*.sql.gz
+*.zip
+*.bak
+
+# --- Logs and local junk ---
+error_log
+error_log-*
+*.log
+cookies.txt
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

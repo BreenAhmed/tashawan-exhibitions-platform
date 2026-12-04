@@ -1,8 +1,10 @@
 <?php
-define('DB_HOST', 'mysql.hostinger.com');
-define('DB_NAME', 'u100517965_tashawandb');
-define('DB_USER', 'u100517965_tashawan');
-define('DB_PASS', 'T@shawan@112233');
+// Credentials live in includes/secrets.php, which is git-ignored. Copy includes/secrets.example.php to create it.
+$secrets = is_file(__DIR__ . '/secrets.php') ? require __DIR__ . '/secrets.php' : [];
+define('DB_HOST', $secrets['DB_HOST'] ?? getenv('DB_HOST') ?: 'mysql.hostinger.com');
+define('DB_NAME', $secrets['DB_NAME'] ?? getenv('DB_NAME') ?: '');
+define('DB_USER', $secrets['DB_USER'] ?? getenv('DB_USER') ?: '');
+define('DB_PASS', $secrets['DB_PASS'] ?? getenv('DB_PASS') ?: '');
 
 try {
     $pdo = new PDO(
