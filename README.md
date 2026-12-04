@@ -1,97 +1,89 @@
-# Tashawan EXPO
-Official website and content-management system for **Tashawan** (also styled Tashwan Group) — an international exhibition platform serving Iraq and the Kurdistan Region.
-Live site: [www.tashawan.net](https://www.tashawan.net)
-The public site helps businesses discover trade shows, news, services, and partners. A Kurdish-language admin panel lets staff manage that content in **Kurdish (Sorani)**, **Arabic**, and **English**.
+<div align="center">
+
+# Tashawan EXPO — Exhibitions Platform
+
+**Official website and content-management system for Tashawan, an international exhibitions platform serving Iraq and the Kurdistan Region.**
+
+[![Live site](https://img.shields.io/badge/live-tashawan.net-0B5ED7?style=flat-square)](https://www.tashawan.net)
+![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-Kurdish%20·%20Arabic%20·%20English-555?style=flat-square)
+
+</div>
+
+---
+
+## Overview
+
+Tashawan helps businesses discover international trade shows and connect with exhibitors. The public site showcases exhibitions, news, services and partners in three languages, and a Kurdish-language admin panel lets staff manage all of it.
+
 ## Features
-### Public website
-- Homepage with hero video, exhibition listings, news ticker, partners, and media
-- International exhibitions with search, country, and category filters
-- Exhibition detail pages
-- News, services, information/blog, photo gallery, videos, and 3Expo videos
-- Partners, about, and contact pages
-- RTL/LTR layout that follows the selected language
+
+**Public website**
+- Homepage with hero video, exhibition listings, news ticker, partners and media
+- International exhibitions with search plus country and category filters
+- Exhibition detail pages, news, services, information/blog
+- Photo gallery, videos and 3Expo videos
+- Full **RTL / LTR** layout that follows the selected language (Kurdish, Arabic, English)
 - Responsive design with a mobile bottom navigation bar
-### Admin panel (`/admin`)
+
+**Admin panel** (`/admin`)
 - Dashboard with content counts
-- CRUD for exhibitions, news, services, blog/information, photos, videos, 3Expo videos, partners, and homepage side photos
-- Hero video management
+- Manage exhibitions, news, services, blog, photos, videos, 3Expo videos and partners
+- Hero video and homepage side-photo management
 - News ticker content
-- Countries and categories (multilingual names and sort order)
-- Password-protected login (`users` table, hashed passwords)
-Expired exhibitions are automatically marked inactive when listings are loaded.
+- Multilingual countries and categories with sort order
+- Password-protected login with hashed passwords
+- Expired exhibitions are automatically set to inactive
+
 ## Tech stack
-| Area | Technology |
-| --- | --- |
-| Backend | PHP (PDO / MySQL) |
+
+| Layer | Technology |
+|-------|------------|
+| Backend | PHP (PDO) |
 | Database | MySQL / MariaDB (`utf8mb4`) |
-| Frontend | HTML, CSS, JavaScript, [Bootstrap 5](https://getbootstrap.com/) |
-| Icons | Bootstrap Icons |
-| Hosting | Typical LAMP / shared hosting (e.g. Apache + PHP + MySQL) |
-No Node.js build step is required. Static assets live in `assets/`.
-## Requirements
-- PHP 7.4+ (PDO MySQL extension)
-- MySQL 5.7+ or MariaDB 10+
-- Apache (or another server that can serve PHP)
-- Writable `uploads/` directory for media
-Local development commonly uses XAMPP, MAMP, or similar.
+| Frontend | HTML, CSS, JavaScript, Bootstrap 5, Bootstrap Icons |
+| Hosting | Apache shared hosting (Hostinger) |
+
 ## Getting started
-1. Clone the repository into your web root:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-   ```
-2. Create a MySQL database (utf8mb4) and import the dump:
-   ```bash
-   mysql -u YOUR_USER -p YOUR_DATABASE < u100517965_tashawandb.sql
-   ```
-   Additional tables (news, videos, hero videos, and others) may be created automatically the first time the related admin pages run.
-3. Copy database settings into `includes/config.php`. Use your own host, database name, user, and password. Do not commit production credentials.
-   ```php
-   define('DB_HOST', 'localhost');
-   define('DB_NAME', 'your_database');
-   define('DB_USER', 'your_user');
-   define('DB_PASS', 'your_password');
-   ```
-   The default connection string includes a XAMPP Unix socket. For most production hosts, connect by hostname only:
-   ```php
-   $pdo = new PDO(
-       "mysql:host=".DB_HOST.";dbname=".DB_NAME.";charset=utf8mb4",
-       DB_USER,
-       DB_PASS,
-       array(PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4")
-   );
-   ```
-4. Make sure `uploads/` exists and is writable by the web server.
-5. Open the site in the browser, for example `http://localhost/public_html/`.
-6. Open the admin panel at `/admin/login.php` and sign in with a user from the `users` table.
-## Languages
-Language is stored in the session and can be switched with `?lang=ku`, `?lang=ar`, or `?lang=en`.
-| Code | Language | Direction |
-| --- | --- | --- |
-| `ku` | Kurdish (Sorani) | RTL |
-| `ar` | Arabic | RTL |
-| `en` | English | LTR |
-UI strings live in `includes/languages.php` and `languages/{ku,ar,en}.php`. Most content tables store `_ku`, `_ar`, and `_en` columns.
-## Project structure
-```text
-.
-├── index.php                 # Homepage
-├── exhibitions.php           # Exhibition listings
-├── exhibition_detail.php
-├── news.php / news_detail.php
-├── services.php
-├── information.php / information_detail.php
-├── gallery.php / videos.php / 3expo_videos.php
-├── partners.php / about.php / contact.php
-├── admin/                    # Admin dashboard and CRUD
-├── assets/                   # CSS and JavaScript
-├── includes/                 # Config, queries, language helpers
-├── languages/                # Translation files
-├── uploads/                  # Uploaded media
-└── u100517965_tashawandb.sql # Database dump
+
+```bash
+git clone https://github.com/BreenAhmed/tashawan-exhibitions-platform.git
+cd tashawan-exhibitions-platform
 ```
-## Configuration notes
-- Database credentials belong only in `includes/config.php` (or environment variables if you later extract them). Rotate any credentials that were ever committed to git.
-- Keep `uploads/` out of version control when it contains user media.
-- `HERO_VIDEO_README.md` documents the homepage hero video admin flow.
-## License
-Proprietary. All rights reserved by Tashawan unless otherwise stated.
+
+1. Create a `utf8mb4` database and import the structure:
+   ```bash
+   mysql -u USER -p DATABASE < database/schema.sql
+   ```
+2. Create your local credentials file (it is git-ignored):
+   ```bash
+   cp includes/secrets.example.php includes/secrets.php
+   ```
+   Fill in `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS`.
+3. Make `uploads/` writable and serve the folder with Apache + PHP.
+
+See [docs/HERO_VIDEO_README.md](docs/HERO_VIDEO_README.md) for hero video setup.
+
+## Project structure
+
+```
+├── admin/            Admin panel (CRUD for all content)
+├── assets/           CSS, JS, fonts
+├── includes/         Config, queries, language loader
+├── languages/        ku.php · ar.php · en.php
+├── database/         schema.sql
+├── uploads/          Media uploaded from the admin
+└── *.php             Public pages (exhibitions, news, gallery, videos …)
+```
+
+## Security
+
+Credentials are never committed — they live in `includes/secrets.php` (or environment variables).
+
+---
+
+<div align="center">
+Built by <a href="https://github.com/BreenAhmed">Breen</a> · <a href="https://www.brezzo.co">Brezzo</a>
+</div>
